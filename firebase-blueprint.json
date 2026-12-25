@@ -1,0 +1,109 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private user account profile, copyright strike status, and preferences synced for Google-authenticated users.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the account owner." },
+        "displayName": { "type": "string", "description": "Display name shown in profile and outgoing messages." },
+        "username": { "type": "string", "description": "Optional public handle without leading @." },
+        "bio": { "type": "string", "description": "Short personal bio." },
+        "phone": { "type": "string", "description": "Optional mobile phone number displayed in profile." },
+        "birthday": { "type": "string", "description": "Optional birthday text displayed in profile." },
+        "email": { "type": "string", "description": "Google account email (owner-only PII)." },
+        "photoUrl": { "type": "string", "description": "Optional profile photo URL or local file URI." },
+        "copyrightStrikes": { "type": "integer", "description": "Number of copyright strikes (0 to 3; at 3 account is discontinued)." },
+        "darkModeEnabled": { "type": "boolean", "description": "Whether dark theme is preferred." },
+        "notificationsEnabled": { "type": "boolean", "description": "Whether message alerts are enabled." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when profile was created (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when profile was last updated (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "displayName", "darkModeEnabled", "notificationsEnabled", "createdAt", "updatedAt"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "A direct chat, group, channel, or Saved Messages thread owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owning user." },
+        "title": { "type": "string", "description": "Conversation title." },
+        "subtitle": { "type": "string", "description": "Secondary label such as member count, status, or handle." },
+        "chatType": { "type": "string", "enum": ["SAVED", "DIRECT", "GROUP", "CHANNEL"], "description": "Kind of conversation." },
+        "avatarColorHex": { "type": "integer", "description": "ARGB hex integer for avatar background color." },
+        "avatarInitials": { "type": "string", "description": "Short monogram shown inside avatar." },
+        "photoUrl": { "type": "string", "description": "Optional chosen chat, channel, or group profile picture URI." },
+        "inviteLink": { "type": "string", "description": "Optional invite link such as t.me/mychannel." },
+        "memberCount": { "type": "integer", "description": "Optional subscriber or member count." },
+        "adminCount": { "type": "integer", "description": "Optional administrator count." },
+        "lastMessageText": { "type": "string", "description": "Preview text of the latest message." },
+        "lastMessageTime": { "type": "string", "format": "date-time", "description": "Server timestamp of latest message (FieldValue.serverTimestamp())." },
+        "lastSenderName": { "type": "string", "description": "Display name of latest message sender." },
+        "unreadCount": { "type": "integer", "description": "Unread message counter." },
+        "pinned": { "type": "boolean", "description": "Whether chat is pinned to the top of the list." },
+        "muted": { "type": "boolean", "description": "Whether notifications for this chat are muted." },
+        "verified": { "type": "boolean", "description": "Whether chat shows a verified badge." },
+        "online": { "type": "boolean", "description": "Whether contact appears online." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when chat was created (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when chat was updated (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "title", "chatType", "avatarColorHex", "unreadCount", "pinned", "muted", "verified", "online", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A text or captioned photo/video message inside a user-scoped chat thread.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owning user." },
+        "chatId": { "type": "string", "description": "Parent chat document ID." },
+        "senderName": { "type": "string", "description": "Display name of message sender." },
+        "text": { "type": "string", "description": "Message body or media caption text." },
+        "mediaUrl": { "type": "string", "description": "Optional attached media photo/video URI." },
+        "mediaType": { "type": "string", "description": "Optional media kind such as IMAGE or VIDEO." },
+        "outgoing": { "type": "boolean", "description": "True when sent by the current user." },
+        "read": { "type": "boolean", "description": "True when read receipt is shown." },
+        "replyToMessageId": { "type": "string", "description": "Optional ID of replied-to message." },
+        "replyToText": { "type": "string", "description": "Optional excerpt of replied-to message." },
+        "replyToSender": { "type": "string", "description": "Optional sender name of replied-to message." },
+        "reaction": { "type": "string", "description": "Optional emoji reaction." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when message was sent (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when message was updated (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "chatId", "senderName", "text", "outgoing", "read", "createdAt", "updatedAt"]
+    },
+    "ProfilePost": {
+      "title": "Profile Post",
+      "description": "Uploaded photo/video post with title and description displayed on the user's Profile page.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owning user." },
+        "title": { "type": "string", "description": "Title of the uploaded media post." },
+        "description": { "type": "string", "description": "Optional description of the uploaded media post." },
+        "mediaUrl": { "type": "string", "description": "Local URI or URL of the uploaded photo or video." },
+        "mediaType": { "type": "string", "description": "Optional media type: IMAGE or VIDEO." },
+        "archived": { "type": "boolean", "description": "True when moved to Archived Posts." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when post was uploaded (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when post was updated (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "title", "mediaUrl", "archived", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile, copyright strike status, and settings document."
+    },
+    "/users/{userId}/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/Chat" },
+      "description": "User-scoped conversation threads (Saved Messages, Direct, Group, Channel)."
+    },
+    "/users/{userId}/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "User-scoped message history for a specific conversation thread."
+    },
+    "/users/{userId}/posts/{postId}": {
+      "schema": { "$ref": "#/entities/ProfilePost" },
+      "description": "User-scoped uploaded media posts and archived posts on the Profile page."
+    }
+  }
+}
